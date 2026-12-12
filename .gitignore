@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 截图存档（体积大、非运行必需，按需自行纳入版本管理）
+_截图存档/
+
+# 临时文件
+*.tmp
+*.bak
+~$*

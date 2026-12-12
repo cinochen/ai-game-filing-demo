@@ -1,0 +1,494 @@
+/* ==========================================================================
+   图片新闻 / 视频新闻：首页轮播 + 列表页 + 文章详情页
+   数据：国家新闻出版署「信息发布 > 图片新闻 / 视频新闻」，已本地化
+   依赖 portal.css / views.css 的 :root token
+   ========================================================================== */
+
+/* ---------------- 首页轮播（.news-feature 内，仅图片新闻） ---------------- */
+/* 无 tab 条后整块就是图片，比例沿用 nppa 首页图片新闻位 */
+.news-feature{
+  aspect-ratio:703/395;
+  border-radius:4px;
+  border:1px solid #e6ebf2;
+  background:#eef2f7;
+}
+
+.nf-slide{
+  position:absolute;
+  inset:0;
+  display:block;
+  overflow:hidden;
+  cursor:pointer;
+}
+.nf-slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+.nf-slide:hover img{transform:scale(1.03)}
+
+.nf-arrow{
+  position:absolute;
+  top:50%;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  margin-top:-18px;
+  border-radius:50%;
+  background:rgba(4,12,25,.42);
+  color:#fff;
+  font-size:22px;
+  opacity:0;
+  transition:opacity .2s ease,background .2s ease;
+}
+.nf-arrow:hover{background:rgba(1,82,147,.86)}
+.nf-prev{left:12px}
+.nf-next{right:12px}
+.news-feature:hover .nf-arrow,
+.nf-arrow:focus-visible{opacity:1}
+
+.news-feature .news-dots{z-index:3}
+.news-dots span{width:6px;height:6px;transition:width .2s ease,background .2s ease}
+.news-dots span.on{width:16px}
+
+/* ---------------- 新闻列表页 ---------------- */
+.ns-page{
+  background:#f5f7fa;
+  padding:40px max(20px,calc((100vw - var(--container)) / 2)) 72px;
+  min-height:60vh;
+}
+.ns-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  background:#fff;
+  border:1px solid #e3e9f1;
+  border-radius:4px;
+  padding:24px 36px 40px;
+}
+.ns-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.ns-head h1{
+  margin:0;
+  color:#1c2530;
+  font-size:24px;
+  line-height:1.35;
+  font-weight:700;
+}
+.ns-head p{margin:8px 0 0;color:#6f7883;font-size:13px;line-height:1.7}
+
+.ns-switch{
+  display:inline-flex;
+  gap:2px;
+  padding:3px;
+  margin:20px 0 24px;
+  background:#f2f4f7;
+  border-radius:4px;
+}
+.ns-switch button{
+  height:36px;
+  padding:0 22px;
+  border-radius:3px;
+  color:#576270;
+  font-size:14px;
+  font-weight:600;
+  transition:background .15s ease,color .15s ease;
+}
+.ns-switch button:hover{color:var(--blue)}
+.ns-switch button.on{background:var(--blue);color:#fff}
+
+.ns-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px 22px;
+}
+.ns-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border:1px solid #e6ebf2;
+  border-radius:4px;
+  overflow:hidden;
+  background:#fff;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.ns-card:hover{border-color:#9fc4e8;box-shadow:0 6px 18px rgba(16,52,92,.08)}
+.ns-card-thumb{
+  position:relative;
+  display:block;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#e8eef5;
+}
+.ns-card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.ns-card:hover .ns-card-thumb img{transform:scale(1.05)}
+.ns-card-play{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:34px;
+  background:rgba(4,12,25,.18);
+}
+.ns-card-play i{
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:rgba(4,12,25,.5);
+  border:2px solid rgba(255,255,255,.9);
+}
+.ns-card:nth-child(n) .ns-card-play i{padding-left:3px}
+.ns-card-body{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+  padding:14px 16px 16px;
+}
+.ns-card-title{
+  color:#1c2530;
+  font-size:15px;
+  line-height:1.55;
+  font-weight:600;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  transition:color .15s ease;
+}
+.ns-card:hover .ns-card-title{color:var(--blue)}
+.ns-card-date{
+  margin-top:auto;
+  color:#8a929c;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------------- 文章详情页 ---------------- */
+.ns-back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:32px;
+  margin-bottom:18px;
+  color:#6f7883;
+  font-size:13.5px;
+  transition:color .15s ease,gap .15s ease;
+}
+.ns-back:hover{color:var(--blue);gap:9px}
+
+.ns-article-title{
+  margin:0;
+  color:#16202c;
+  font-size:26px;
+  line-height:1.5;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.ns-article-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 20px;
+  margin:14px 0 0;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+  color:#7d858f;
+  font-size:13px;
+}
+.ns-article-meta span{display:inline-flex;align-items:center;gap:5px}
+.ns-article-meta i{font-size:14px;color:#b3bcc7}
+
+.ns-article-body{
+  padding:22px 0 8px;
+  max-width:880px;
+  margin:0 auto;
+  color:#28313c;
+  font-size:15.5px;
+  line-height:2;
+}
+.ns-article-body p{margin:0 0 16px;text-indent:2em}
+.ns-article-body p:last-child{margin-bottom:0}
+.ns-article-body img{
+  display:block;
+  width:auto;
+  max-width:100%;
+  margin:22px auto;
+  border-radius:2px;
+}
+.ns-article-body strong{font-weight:700;color:#16202c}
+
+/* 无正文（附件型发布）的占位说明 */
+.ns-article-empty{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  margin:40px auto;
+  padding:44px 24px;
+  max-width:880px;
+  border:1px dashed #d7e0ea;
+  border-radius:2px;
+  background:#fafcfe;
+  text-align:center;
+}
+.ns-article-empty i{font-size:38px;color:#b7c3d1}
+.ns-article-empty p{margin:0;color:#7d858f;font-size:14px;line-height:1.8}
+
+.ns-video{
+  margin:22px auto 0;
+  max-width:880px;
+  background:#0b1219;
+  border-radius:2px;
+  overflow:hidden;
+}.ns-video video{display:block;width:100%;height:auto;background:#000;max-height:520px}
+
+/* 视频被防盗链拦截时的兜底说明 */
+.ns-video-note{
+  margin:0;
+  padding:10px 14px;
+  color:#a9b4c2;
+  font-size:12.5px;
+  line-height:1.7;
+  background:#141c26;
+  text-indent:0;
+}
+
+/* ==========================================================================
+   业务动态列表页 ywdt.html —— 仿 nppa 栏目页：面包屑 + 左侧栏目导航 + 右条目列表
+   ========================================================================== */
+.yw-crumb{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-bottom:16px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+  color:#6f7883;
+  font-size:13.5px;
+}
+.yw-crumb a{color:#6f7883;transition:color .15s ease}
+.yw-crumb a:hover{color:var(--blue)}
+.yw-crumb i{font-size:15px;color:#b3bcc7}
+.yw-crumb em{font-style:normal;color:#1c2530;font-weight:600}
+
+.yw-layout{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  gap:32px;
+  margin-top:24px;
+  align-items:start;
+}
+
+/* 左侧导航：对齐站内 .tz-side 规范（透明底 / 2px 圆角 / 浅蓝选中） */
+.yw-side{
+  min-width:0;
+}
+.yw-side-title{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin:0 0 10px;
+  color:#1c2530;
+  font-size:15px;
+  line-height:1.5;
+  font-weight:700;
+}
+.yw-side-title i{font-size:16px;color:var(--blue)}
+.yw-side-list{margin:0;padding:0;list-style:none}
+.yw-side-list li{border-bottom:0}
+.yw-side-list a{
+  display:block;
+  padding:9px 12px;
+  border-radius:2px;
+  color:#4b5663;
+  font-size:13.5px;
+  line-height:1.5;
+  transition:background .15s ease,color .15s ease;
+}
+.yw-side-list a:hover{background:#f4f8fd;color:#175bcb}
+.yw-side-list a.is-on{
+  background:#eef5fd;
+  color:#175bcb;
+  font-weight:700;
+}
+.yw-side-list a.is-on::after{
+  content:"";
+  display:inline-block;
+  width:0;
+  height:0;
+  margin-left:6px;
+  vertical-align:middle;
+  border-left:5px solid #175bcb;
+  border-top:4px solid transparent;
+  border-bottom:4px solid transparent;
+}
+
+/* 右侧列表 */
+.yw-main{padding-left:32px;min-width:0}
+/* 无左栏的独立列表页（业务动态） */
+.yw-main--solo{padding-left:0}
+.yw-main-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.yw-main-head h1{
+  position:relative;
+  margin:0;
+  padding-left:12px;
+  color:var(--blue);
+  font-size:19px;
+  line-height:1.4;
+  font-weight:700;
+}
+.yw-main-head h1::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:4px;
+  height:17px;
+  margin-top:-8px;
+  background:var(--blue);
+}
+.yw-count{color:#8a929c;font-size:13px}
+
+.yw-list{margin:0;padding:8px 0 0;list-style:none}
+.yw-item{border-bottom:1px dashed #e2e8f0}
+.yw-item:last-child{border-bottom:0}
+.yw-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 4px;
+  color:#2b3440;
+  font-size:14.5px;
+  line-height:1.6;
+  transition:color .15s ease;
+}
+.yw-dot{
+  flex:0 0 auto;
+  font-size:5px;
+  color:#9aa4b0;
+  transition:color .15s ease;
+}
+.yw-tag{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  height:20px;
+  padding:0 7px;
+  margin-right:2px;
+  border:1px solid #cadcef;
+  border-radius:2px;
+  background:var(--soft);
+  color:var(--blue);
+  font-size:12px;
+  line-height:1;
+}
+.yw-file{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  height:20px;
+  padding:0 7px;
+  border:1px solid #e3d9c6;
+  border-radius:2px;
+  background:#fdf8ef;
+  color:#a9762a;
+  font-size:12px;
+  line-height:1;
+}
+.yw-empty{
+  padding:48px 0;
+  color:#8a929c;
+  font-size:14px;
+  text-align:center;
+  list-style:none;
+}
+.yw-title{
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.yw-date{
+  flex:0 0 auto;
+  color:#7d858f;
+  font-size:13.5px;
+  font-variant-numeric:tabular-nums;
+}
+.yw-link:hover{color:var(--blue)}
+.yw-link:hover .yw-dot{color:var(--blue)}
+
+.yw-pager{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+.yw-page-info{color:#8a929c;font-size:12.5px;line-height:1.7}
+.yw-page-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:34px;
+  padding:0 16px;
+  border:1px solid #d3e0ef;
+  border-radius:4px;
+  background:#f6faff;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:background .15s ease,gap .15s ease;
+}
+.yw-page-link:hover{background:#e9f2fc;gap:9px}
+
+@media (max-width:900px){
+  .yw-layout{grid-template-columns:1fr;gap:20px}
+  .yw-main{padding-left:0}
+  .yw-side-list{display:grid;grid-template-columns:repeat(2,1fr)}
+  .yw-side-list li:nth-child(odd){border-right:1px solid #fff}
+  .yw-side-list a.is-on::after{display:none}
+}
+@media (max-width:560px){
+  .yw-link{font-size:14px;gap:8px;padding:11px 2px}
+  .yw-date{font-size:12.5px}
+  .yw-main-head h1{font-size:17px}
+}
+
+@media (max-width:1100px){
+  .ns-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ns-inner{padding:20px 24px 32px}
+}
+@media (max-width:760px){
+  .ns-grid{grid-template-columns:1fr}
+  .ns-head{flex-direction:column;gap:12px}
+  .ns-article-title{font-size:21px}
+  .ns-article-body{font-size:15px;line-height:1.9}
+  .nf-arrow{display:none}
+}
+@media (max-width:560px){
+  .ns-page{padding:20px 16px 48px}
+  .ns-inner{padding:16px 16px 24px}
+}
