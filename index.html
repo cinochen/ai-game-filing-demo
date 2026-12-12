@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>国家AI游戏审核与游戏版号申请平台</title>
+  <title>华游AI游戏监管服务平台</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
   <link rel="stylesheet" href="assets/portal.css?v=20261203a">
@@ -18,11 +18,10 @@
   <!-- ============ 顶部导航 ============ -->
   <header class="site-head">
     <div class="head-inner">
-      <a class="brand" href="index.html" aria-label="国家AI游戏审核与游戏版号申请平台首页">
+      <a class="brand" href="index.html" aria-label="华游AI游戏监管服务平台首页">
         <img src="assets/logo-shield-license.svg?v=20261124e" alt="" class="brand-mark">
         <span class="brand-text">
-          <strong>AI游戏审核与游戏版号申请平台</strong>
-          <small>国家新闻出版署</small>
+          <strong>华游AI游戏监管服务平台</strong>
         </span>
       </a>
 
@@ -106,19 +105,19 @@
         </div>
 
         <div class="service-cards">
-          <a class="service-card" href="#" data-toast="演示环境：申报材料清单页面待接入">
+          <a class="service-card" href="#guide" data-open-guide="materials">
             <span class="service-card-icon"><i class="ri-file-list-3-line"></i></span>
             <span class="service-card-text"><strong>申报材料清单</strong><small>主体、版权、自检材料</small></span>
           </a>
-          <a class="service-card" href="#" data-toast="演示环境：版号申请流程页面待接入">
+          <a class="service-card" href="#guide" data-open-guide="flow">
             <span class="service-card-icon"><i class="ri-route-line"></i></span>
             <span class="service-card-text"><strong>版号申请流程</strong><small>从受理到版号发放</small></span>
           </a>
-          <a class="service-card" href="#" data-toast="演示环境：内容自检要点页面待接入">
+          <a class="service-card" href="#guide" data-open-guide="selfcheck">
             <span class="service-card-icon"><i class="ri-checkbox-circle-line"></i></span>
             <span class="service-card-text"><strong>内容自检要点</strong><small>敏感词、版权与适龄提示</small></span>
           </a>
-          <a class="service-card" href="#" data-toast="演示环境：常见退件问题页面待接入">
+          <a class="service-card" href="#guide" data-open-guide="reject">
             <span class="service-card-icon"><i class="ri-question-answer-line"></i></span>
             <span class="service-card-text"><strong>常见退件问题</strong><small>材料补正与驳回应对</small></span>
           </a>
@@ -213,6 +212,20 @@
               <span class="guide-card-go">查看指南 <i class="ri-arrow-right-s-line"></i></span>
             </a>
           </div>
+
+          <!-- 开发者文档入口 -->
+          <div class="guide-cards-head doc-entry-head">
+            <h2>开发者文档</h2>
+            <p>接口规范、审核流程与合规要求，接入前请完整阅读。</p>
+          </div>
+          <a class="doc-entry" href="developer-docs.html">
+            <span class="doc-entry-icon"><i class="ri-book-2-line"></i></span>
+            <span class="doc-entry-text">
+              <strong>华游AI游戏开发者文档</strong>
+              <small>接口规范 · 审核流程 · 合规要求 · 错误码与限流</small>
+            </span>
+            <span class="doc-entry-go">进入文档 <i class="ri-arrow-right-line"></i></span>
+          </a>
         </div>
       </section>
 
@@ -974,13 +987,14 @@
   <footer class="footer" id="contact">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html"><img src="assets/logo-shield-license.svg?v=20261124e" alt=""><span>AI游戏审核与游戏版号申请平台</span></a>
+        <a href="index.html"><img src="assets/logo-shield-license.svg?v=20261124e" alt=""><span>华游AI游戏监管服务平台</span></a>
         <p>游戏内容审核与出版服务平台，面向游戏创作者、出版单位与审核机构，提供游戏内容审核、版号申报、合规咨询等一站式服务。</p>
       </div>
       <div class="footer-col">
         <h4>申报服务</h4>
         <a href="#" data-open="modalLogin">创作者认证</a>
         <a href="works.html">游戏申报</a>
+        <a href="developer-docs.html">开发者文档</a>
       </div>
       <div class="footer-col">
         <h4>帮助支持</h4>
@@ -1100,6 +1114,15 @@
         var tpl = tpls[key];
         if (!item || !tpl) return;
 
+        /* 关键：从首页/其他面板直接点卡片时，需先把视图切到「申报指南」，
+           否则 CSS（.gov-views[data-view="guide"]）会把整个指南面板隐藏，
+           导致内容已切换但用户看不到 */
+        if (views && views.getAttribute('data-view') !== 'guide') {
+          showView('guide');
+          setActive('guide');
+          try { history.replaceState(null, '', '#guide'); } catch (err) {}
+        }
+
         if (guideIdx) guideIdx.hidden = true;
         if (guideArt) guideArt.hidden = false;
 
@@ -1112,13 +1135,18 @@
         window.scrollTo({ top: 0, behavior: 'auto' });
       };
 
+      /* 让页脚等外部入口也能直接打开某篇指南 */
+      window.openGuide = openGuide;
+
       closeGuide = function (silent) {
         if (guideArt) guideArt.hidden = true;
         if (guideIdx) guideIdx.hidden = false;
         if (!silent) window.scrollTo({ top: 0, behavior: 'auto' });
       };
 
-      Array.prototype.slice.call(guidePane.querySelectorAll('[data-open-guide]')).forEach(function (a) {
+      /* 绑定所有打开指南的入口：包含指南面板内的卡片/步骤条，
+         以及首页「服务卡片」「页脚帮助支持」等面板外的入口 */
+      Array.prototype.slice.call(document.querySelectorAll('[data-open-guide]')).forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
           openGuide(a.getAttribute('data-open-guide'));

@@ -1631,25 +1631,46 @@ body{font-size:15px}
 .w-warn-strip b{color:var(--amber);font-weight:600}
 .w-warn-strip .w-link{font-size:12px;line-height:1.7;margin-left:4px;white-space:nowrap}
 
-/* 待整改作品：行高增加，行底一行黄色提示，左侧色块图标 */
+/* 待整改作品：行高增加，行底一行提示；已驳回同理，颜色随状态 */
 .w-table tr.is-warned > td{border-bottom:0 !important;padding-bottom:4px}
 .w-warn-row > td{height:auto !important;padding:0 !important;border-bottom:1px solid var(--line-soft) !important}
 .w-warn-row .w-warn-strip{display:flex;align-items:center;gap:8px;margin:0;
   padding:0 26px 12px 26px;background:none;border:0;border-radius:0;
-  color:var(--red);font-size:12.5px;line-height:1.6}
+  font-size:12.5px;line-height:1.6}
 .w-warn-row .w-warn-strip .w-warn-ico{
   display:inline-flex;align-items:center;justify-content:center;
   width:16px;height:16px;
-  border:1px solid rgba(196,61,78,.22);
   border-radius:50%;
-  background:var(--red-soft);
-  color:var(--red);
   font-size:12px;
   line-height:1;
   flex:0 0 auto;
   margin-top:0}
 .w-warn-row .w-warn-strip span{flex:1;min-width:0}
-.w-warn-row .w-warn-strip b{font-weight:600;color:var(--red)}
+.w-warn-row .w-warn-strip b{font-weight:600}
+
+/* 待整改：黄色（与「待整改」徽章同色系） */
+.w-warn-row.is-rectify .w-warn-strip{color:var(--amber)}
+.w-warn-row.is-rectify .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(183,121,31,.28);
+  background:var(--amber-soft);
+  color:var(--amber)}
+.w-warn-row.is-rectify .w-warn-strip b{color:var(--amber)}
+
+/* 已驳回：红色（与「已驳回」徽章同色系） */
+.w-warn-row.is-reject .w-warn-strip{color:var(--red)}
+.w-warn-row.is-reject .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(196,61,78,.22);
+  background:var(--red-soft);
+  color:var(--red)}
+.w-warn-row.is-reject .w-warn-strip b{color:var(--red)}
+
+/* 兜底：未标注状态时按红色处理（保持原观感） */
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip{color:var(--red)}
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip .w-warn-ico{
+  border:1px solid rgba(196,61,78,.22);
+  background:var(--red-soft);
+  color:var(--red)}
+.w-warn-row:not(.is-rectify):not(.is-reject) .w-warn-strip b{color:var(--red)}
 /* 警告行与上方作品行视为同一区域：整块一起高亮，自身不单独响应 */
 .w-table tbody tr.w-warn-row:hover,
 .w-table tbody tr.w-warn-row.is-hover{background:transparent}
@@ -2269,4 +2290,28 @@ body{font-size:15px}
   .w-modal-foot .w-btn{flex:1}
   .w-code-boxes{gap:10px}
   .w-code-box{width:46px;height:46px;font-size:18px}
+}
+
+/* ==========================================================================
+   作品列表：整行可点击进入详情
+   ========================================================================== */
+.w-table:not(.w-table-mini) tr[data-row-detail]{cursor:pointer}
+.w-table:not(.w-table-mini) tr[data-row-detail]:hover{background:#fafcff}
+/* 行内按钮保持自身光标与层级，不受整行点击影响 */
+.w-table:not(.w-table-mini) tr[data-row-detail] .w-table-actions,
+.w-table:not(.w-table-mini) tr[data-row-detail] button,
+.w-table:not(.w-table-mini) tr[data-row-detail] a{cursor:pointer}
+/* 键盘可达：聚焦整行时给可见轮廓 */
+.w-table:not(.w-table-mini) tr[data-row-detail]:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:-2px;
+}
+
+/* ==========================================================================
+   测试账号明细：账号 / 密码按行展示（数据中用 \n 分隔）
+   ========================================================================== */
+.w-kv b{white-space:pre-line;font-variant-numeric:tabular-nums}
+/* 窄屏时留给值的宽度更紧，允许换行而不撑破 */
+@media (max-width:700px){
+  .w-kv b{word-break:break-all}
 }

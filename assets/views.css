@@ -927,3 +927,73 @@ main:has(.gov-views[data-view="policy"]){background:#f5f7fa}
 }
 .ga-back-top:hover{gap:9px;color:#1250b8}
 
+
+/* ==========================================================================
+   申报指南下方：开发者文档入口
+   ========================================================================== */
+.doc-entry-head{margin-top:36px}
+
+.doc-entry{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:20px;
+  padding:20px 24px;
+  background:#fff;
+  border:1px solid #dce7f4;
+  border-radius:4px;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.doc-entry:hover{
+  background:#f8fbff;
+  border-color:#9fc4e8;
+  box-shadow:0 6px 18px rgba(16,52,92,.07);
+}
+.doc-entry-icon{
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#e9f2fc;
+  color:#175bcb;
+  font-size:24px;
+  transition:background .15s ease,color .15s ease;
+}
+.doc-entry:hover .doc-entry-icon{background:#175bcb;color:#fff}
+.doc-entry-text{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+  flex:1;
+}
+.doc-entry-text strong{
+  color:#16202c;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:700;
+}
+.doc-entry-text small{
+  color:#6f7883;
+  font-size:13px;
+  line-height:1.6;
+}
+.doc-entry-go{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:#175bcb;
+  font-size:13.5px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:gap .15s ease;
+}
+.doc-entry:hover .doc-entry-go{gap:8px}
+
+@media (max-width:700px){
+  .doc-entry{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+  .doc-entry-go{width:100%;justify-content:flex-end}
+}

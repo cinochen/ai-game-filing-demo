@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>华游AI游戏开发者文档 · 华游AI游戏监管服务平台</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo-shield-license.svg?v=20261124e">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/portal.css?v=20261203a">
+  <link rel="stylesheet" href="assets/views.css?v=20261126f">
+  <link rel="stylesheet" href="assets/news.css?v=20261212a">
+</head>
+<body>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="index.html" aria-label="华游AI游戏监管服务平台首页">
+        <img src="assets/logo-shield-license.svg?v=20261124e" alt="" class="brand-mark">
+        <span class="brand-text">
+          <strong>华游AI游戏监管服务平台</strong>
+        </span>
+      </a>
+
+      <div class="head-actions">
+        <button class="head-link" type="button" data-open="modalLogin">管理中心</button>
+        <button class="login-pill" type="button" data-open="modalLogin">登录</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gov-nav" aria-label="站点主导航">
+    <div class="gov-nav-inner">
+      <a href="index.html#home">首页</a>
+      <a href="index.html#guide">申报指南</a>
+      <a href="index.html#policy">通知公示</a>
+      <a href="index.html#notice">游戏审批公示</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="doc-page">
+      <div class="doc-inner">
+
+        <div class="yw-crumb">
+          <a href="index.html">首页</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <a href="index.html#guide">申报指南</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <em>开发者文档</em>
+        </div>
+
+        <header class="doc-head">
+          <h1>华游AI游戏开发者文档</h1>
+          <p>接口规范、审核流程与合规要求，接入前请完整阅读。</p>
+          <div class="doc-head-meta">
+            <span><i class="ri-book-2-line"></i>7 个章节</span>
+            <span><i class="ri-refresh-line"></i>更新于 2026-12-12</span>
+            <span><i class="ri-shield-check-line"></i>V2026.12</span>
+          </div>
+        </header>
+
+        <div class="doc-layout">
+          <aside class="doc-side">
+            <h2><i class="ri-list-check-2"></i>目录</h2>
+            <nav class="doc-nav" data-doc-navs>
+            <a href="#overview" data-doc-nav="overview"><span>01</span>平台概览</a>
+            <a href="#auth" data-doc-nav="auth"><span>02</span>接入与认证</a>
+            <a href="#submit" data-doc-nav="submit"><span>03</span>作品提交</a>
+            <a href="#review" data-doc-nav="review"><span>04</span>审核流程与状态</a>
+            <a href="#aigc" data-doc-nav="aigc"><span>05</span>AIGC 内容治理</a>
+            <a href="#minors" data-doc-nav="minors"><span>06</span>未成年人保护</a>
+            <a href="#errors" data-doc-nav="errors"><span>07</span>错误码与限流</a>
+            </nav>
+          </aside>
+
+          <article class="doc-main">
+        <section class="doc-section" id="overview">
+          <h2><span class="doc-num">01</span>平台概览</h2>
+          <p class="doc-desc">华游AI游戏监管服务平台面向 AI 游戏创作者、出版单位与审核机构，提供内容审核、版号申报与合规管理的一站式服务。</p>
+          <div class="doc-kv">
+              <div><span>服务对象</span><b>游戏创作者、出版单位、审核机构</b></div>
+              <div><span>核心能力</span><b>AI 内容识别、版号申报流转、合规材料核验</b></div>
+              <div><span>接入方式</span><b>Web 工作台 / 开放接口</b></div>
+          </div>
+          <div class="doc-body">
+            <p>开发者通过平台工作台完成实名认证后，可提交 AI 游戏作品进入审核流程。平台提供机器预审与人工复核两级机制，审核结论与主管部门流转状态全程留痕。</p>
+            <p>平台不替代国家新闻出版署的法定审批职能，仅承担技术核验与流程支撑角色。</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="auth">
+          <h2><span class="doc-num">02</span>接入与认证</h2>
+          <p class="doc-desc">调用任何业务接口前，需完成主体认证并获取访问凭据。</p>
+          <div class="doc-kv">
+              <div><span>认证方式</span><b>手机号 + 短信验证码登录工作台</b></div>
+              <div><span>身份类型</span><b>企业创作者 / 个人创作者</b></div>
+              <div><span>凭据有效期</span><b>Access Token 2 小时，Refresh Token 30 天</b></div>
+          </div>
+          <div class="doc-body">
+            <p>企业主体需上传营业执照、法定代表人身份证明与对公账户信息，并完成法人人脸核验。个人主体需提交实名信息与本人银行卡信息。</p>
+            <p>认证通过后，平台分配创建者 ID（creator_id），后续所有作品与申报数据均归属该 ID。</p>
+          </div>
+          <div class="doc-code">
+              <span class="code-line"><em class="code-method">POST</em><code>/openapi/v1/auth/token</code></span>
+              <span class="code-line"><code>  Content-Type: application/json</code></span>
+              <span class="code-line"><code>&nbsp;</code></span>
+              <span class="code-line"><code>{</code></span>
+              <span class="code-line"><code>  "grant_type": "client_credentials",</code></span>
+              <span class="code-line"><code>  "creator_id": "CR-2026-11-0182",</code></span>
+              <span class="code-line"><code>  "secret": "••••••••••••"</code></span>
+              <span class="code-line"><code>}</code></span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="submit">
+          <h2><span class="doc-num">03</span>作品提交</h2>
+          <p class="doc-desc">作品提交需包含可运行版本、试玩入口与完整合规材料。</p>
+          <div class="doc-kv">
+              <div><span>提交版本</span><b>与后续发行版本必须一致</b></div>
+              <div><span>试玩要求</span><b>沙盒链接在审核期内保持有效</b></div>
+              <div><span>材料格式</span><b>证照彩色扫描件，软著可用电子证书</b></div>
+          </div>
+          <div class="doc-body">
+            <p>提交后系统立即执行机器预审，检查内容安全、版权相似度与 AI 溯源完整性。预审命中预警时进入人工复核队列。</p>
+            <p>提交内容与申报信息不一致的，会被判定为「版本不一致」并驳回。</p>
+          </div>
+          <div class="doc-code">
+              <span class="code-line"><em class="code-method">POST</em><code>/openapi/v1/works</code></span>
+              <span class="code-line"><code>  Authorization: Bearer {access_token}</code></span>
+              <span class="code-line"><code>&nbsp;</code></span>
+              <span class="code-line"><code>{</code></span>
+              <span class="code-line"><code>  "name": "雾隐长安",</code></span>
+              <span class="code-line"><code>  "version": "v1.2.0",</code></span>
+              <span class="code-line"><code>  "category": ["解谜", "剧情"],</code></span>
+              <span class="code-line"><code>  "age_rating": "12+",</code></span>
+              <span class="code-line"><code>  "package_url": "https://cdn.example.com/pkg.zip",</code></span>
+              <span class="code-line"><code>  "trial_url": "https://sandbox.example.com/play"</code></span>
+              <span class="code-line"><code>}</code></span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="review">
+          <h2><span class="doc-num">04</span>审核流程与状态</h2>
+          <p class="doc-desc">作品在不同阶段会处于以下状态，可通过接口查询当前进度。</p>
+          <div class="doc-kv">
+              <div><span>待提交</span><b>草稿状态，尚未进入审核</b></div>
+              <div><span>平台审核中</span><b>机器预审或人工复核进行中</b></div>
+              <div><span>已通过</span><b>平台审核结论为通过</b></div>
+              <div><span>已驳回</span><b>存在不达标内容，需修订后重新提交</b></div>
+              <div><span>待整改</span><b>存在预警项，限期内未整改将自动下架</b></div>
+              <div><span>已下架</span><b>作品已从发行平台移除</b></div>
+          </div>
+          <div class="doc-body">
+            <p>状态流转通过 webhook 推送，也可主动轮询查询接口。驳回时会一并返回驳回项列表，包含命中字段与整改建议。</p>
+          </div>
+          <div class="doc-code">
+              <span class="code-line"><em class="code-method">GET</em><code>/openapi/v1/works/{work_id}/status</code></span>
+              <span class="code-line"><code>  Authorization: Bearer {access_token}</code></span>
+              <span class="code-line"><code>&nbsp;</code></span>
+              <span class="code-line"><code>{</code></span>
+              <span class="code-line"><code>  "work_id": "WK-2026-10-04821",</code></span>
+              <span class="code-line"><code>  "status": "platform_reviewing",</code></span>
+              <span class="code-line"><code>  "updated_at": "2026-10-30T09:00:00+08:00"</code></span>
+              <span class="code-line"><code>}</code></span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="aigc">
+          <h2><span class="doc-num">05</span>AIGC 内容治理</h2>
+          <p class="doc-desc">涉及生成式 AI 的作品，需落实标识、溯源与安全评估要求。</p>
+          <div class="doc-kv">
+              <div><span>显式标识</span><b>在生成内容显著位置向用户提示</b></div>
+              <div><span>隐式标识</span><b>写入文件元数据，须可被解析验证</b></div>
+              <div><span>安全评估</span><b>面向公众提供生成能力时须完成评估备案</b></div>
+              <div><span>拟人化陪伴</span><b>需额外核对 AI 身份提示与未成年人模式</b></div>
+          </div>
+          <div class="doc-body">
+            <p>平台在机器预审阶段会抽样解析元数据，检查隐式标识是否完整。分享图丢失元数据导致标识消失的，会被判定为标识不合格。</p>
+            <p>AI 生成内容占比需如实申报，用于风险分级。</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="minors">
+          <h2><span class="doc-num">06</span>未成年人保护</h2>
+          <p class="doc-desc">全部用户须实名登录，未成年人游戏时段受法定限制。</p>
+          <div class="doc-kv">
+              <div><span>可游玩时段</span><b>周五、周六、周日及法定节假日 20:00—21:00</b></div>
+              <div><span>实名要求</span><b>接入公安库实名核验</b></div>
+              <div><span>付费限制</span><b>不得向未成年人提供超出其民事行为能力的付费服务</b></div>
+              <div><span>测试账号</span><b>提审需提供至少 1 组未成年人测试账号及密码</b></div>
+          </div>
+          <div class="doc-body">
+            <p>审核时会使用提交的测试账号实际验证时长限制与付费拦截是否生效。未提供测试账号将导致相关验证无法进行，直接判定不达标。</p>
+          </div>
+        </section>
+
+        <section class="doc-section" id="errors">
+          <h2><span class="doc-num">07</span>错误码与限流</h2>
+          <p class="doc-desc">接口采用标准 HTTP 状态码，业务错误在响应体中返回 code 与 message。</p>
+          <div class="doc-kv">
+              <div><span>401</span><b>凭据无效或已过期</b></div>
+              <div><span>403</span><b>当前主体无权访问该资源</b></div>
+              <div><span>422</span><b>参数校验失败，message 指明字段</b></div>
+              <div><span>429</span><b>触发限流，默认 60 次/分钟</b></div>
+              <div><span>500</span><b>服务端异常，建议指数退避重试</b></div>
+          </div>
+          <div class="doc-body">
+            <p>建议对 5xx 与 429 采用指数退避重试，初始间隔 1 秒，最大 32 秒。4xx 错误不应重试。</p>
+          </div>
+        </section>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+<!-- ============ 页脚 ============ -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img src="assets/logo-shield-license.svg?v=20261124e" alt=""><span>华游AI游戏监管服务平台</span></a>
+        <p>游戏内容审核与出版服务平台，面向游戏创作者、出版单位与审核机构，提供游戏内容审核、版号申报、合规咨询等一站式服务。</p>
+      </div>
+      <div class="footer-col">
+        <h4>申报服务</h4>
+        <a href="#" data-open="modalLogin">创作者认证</a>
+        <a href="works.html">游戏申报</a>
+        <a href="developer-docs.html">开发者文档</a>
+      </div>
+      <div class="footer-col">
+        <h4>帮助支持</h4>
+        <a href="index.html#guide">申报指南</a>
+        <a href="index.html?openGuide=materials#guide">材料规范</a>
+        <a href="index.html?openGuide=reject#guide">常见问题</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>联系我们</h4>
+        <a href="tel:010-68208080"><i class="ri-phone-line"></i>010-68208080</a>
+        <a href="mailto:service@gameaudit.gov.cn"><i class="ri-mail-line"></i>service@gameaudit.gov.cn</a>
+        <p><i class="ri-map-pin-line"></i>北京市海淀区政务服务大厦A座</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-icp">公安备案号：44030502010103　|　粤ICP备2021092703号-2　|　电信增值业务经营许可证 B1-20213271、粤B2-20211149</p>
+      <p class="footer-dev">开发者：雷神互娱科技有限公司</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js?v=20261203a"></script>
+  <script src="assets/news-data.js?v=20261212a"></script>
+  <script src="assets/news.js?v=20261212a"></script>
+  <script>
+  (function () {
+    'use strict';
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-doc-nav]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
+    if (!links.length || !sections.length) return;
+
+    function setActive(id) {
+      links.forEach(function (a) {
+        a.classList.toggle('is-on', a.getAttribute('data-doc-nav') === id);
+      });
+    }
+    setActive(sections[0].id);
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = a.getAttribute('data-doc-nav');
+        var el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActive(id);
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setActive(en.target.id);
+        });
+      }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+  })();
+  </script>
+</body>
+</html>
