@@ -842,13 +842,6 @@
   text-align:justify;
 }
 
-/* 建设进度说明 */
-.minor-source{
-  margin:16px 0 0;
-  color:#6a7889;
-  font-size:12px;
-  line-height:1.8;
-}
 
 @media (max-width:900px){
   .minor-main{max-width:none}
