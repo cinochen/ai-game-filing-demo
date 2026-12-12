@@ -715,3 +715,150 @@
   .doc-inner{padding:16px 16px 24px}
   .doc-section h2{font-size:17px}
 }
+
+/* ==========================================================================
+   未成年人保护能力页 minor-protection.html
+   沿用 .doc-page / .doc-head 骨架，正文为单栏专题排版
+   ========================================================================== */
+.minor-main{
+  margin-top:24px;
+  max-width:900px;
+}
+
+/* 导语 */
+.minor-lead{
+  margin:0 0 8px;
+  padding:18px 22px;
+  background:#f3f7fb;
+  border-left:4px solid var(--blue);
+  color:#34465c;
+  font-size:14px;
+  line-height:1.95;
+  text-align:justify;
+}
+
+/* 章节 */
+.minor-section{
+  padding:26px 0 4px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line-soft);
+  scroll-margin-top:80px;
+}
+.minor-section:last-of-type{border-bottom:0;margin-bottom:0}
+.minor-section h2{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 16px;
+  color:#123a68;
+  font-size:19px;
+  line-height:1.5;
+  font-weight:700;
+}
+.minor-section h2 .doc-num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:30px;
+  height:26px;
+  border-radius:3px;
+  background:var(--soft);
+  color:var(--blue);
+  font-size:13px;
+  font-weight:700;
+}
+.minor-section > p{
+  margin:0 0 14px;
+  color:#2b3440;
+  font-size:13.5px;
+  line-height:1.95;
+  text-align:justify;
+}
+.minor-section > p:last-child{margin-bottom:0}
+
+/* 表格 */
+.minor-table-wrap{
+  margin:0 0 12px;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+.minor-table{
+  width:100%;
+  min-width:680px;
+  border-collapse:collapse;
+  font-size:13px;
+  line-height:1.7;
+}
+.minor-table th,
+.minor-table td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  vertical-align:top;
+  text-align:left;
+}
+.minor-table thead th{
+  background:#e9f0f7;
+  color:#193b62;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.minor-table tbody tr:last-child td{border-bottom:0}
+.minor-table tbody tr:hover{background:#f9fbfd}
+.minor-table .minor-group{
+  width:100px;
+  background:#f6f9fc;
+  color:#214d7b;
+  font-weight:700;
+  white-space:nowrap;
+}
+.minor-table .minor-name{
+  width:180px;
+  color:#20364f;
+  font-weight:700;
+}
+
+/* 表下注释 */
+.minor-note{
+  margin:0;
+  padding:0;
+  color:#65758a;
+  font-size:12.5px;
+  line-height:1.8;
+}
+
+/* 结语 */
+.minor-closing{
+  margin-top:30px;
+  padding:18px 22px;
+  background:#f3f7fb;
+  border-top:2px solid #7395b8;
+  color:#29435e;
+  font-size:13.5px;
+  line-height:1.95;
+  font-weight:600;
+  text-align:justify;
+}
+
+/* 建设进度说明 */
+.minor-source{
+  margin:16px 0 0;
+  color:#6a7889;
+  font-size:12px;
+  line-height:1.8;
+}
+
+@media (max-width:900px){
+  .minor-main{max-width:none}
+  .minor-section h2{font-size:17px}
+  .minor-lead{padding:14px 16px;font-size:13px}
+  .minor-closing{padding:14px 16px;font-size:13px}
+}
+@media (max-width:560px){
+  .minor-table th,
+  .minor-table td{padding:10px 12px}
+  .minor-table .minor-group{width:76px}
+  .minor-table .minor-name{width:132px}
+}
