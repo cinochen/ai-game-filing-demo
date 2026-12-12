@@ -220,7 +220,7 @@
     },
 
     "灵植培育日记": {
-      status: "国家新闻出版署审核中", badge: "is-blue",
+      status: "平台审核中", badge: "is-blue",
       ticket: "AIGC-2026-11-04906",
       meta: "固定内容 · v1.4.2 · 提交于 2026-11-02 11:08 · 星野工作室 · 陈亦然",
       intro: "面向青少年的植物种植科普与经营小游戏。",
@@ -229,7 +229,7 @@
       timeline: [
         {s:"done", t:"提交资料", d:"2026-11-02 11:08 · 陈亦然（创作者）"},
         {s:"done", t:"平台审核通过", d:"2026-11-02 11:09 · 系统（MiniMax M3.1 Flash）· 耗时 4 分 12 秒", p:"内容安全、版权相似度与 AI 溯源完整性均通过。"},
-        {s:"on", t:"国家新闻出版署审核中", d:"2026-11-05 10:20 · 已转报国家新闻出版署 · 预计 60 个工作日内出结论"}
+        {s:"on", t:"平台审核中", d:"2026-11-05 10:20 · 审核员 SH-0213 复核中 · 预计 2 个工作日内出结论"}
       ],
       warnings: null,
       authority: {
@@ -251,17 +251,17 @@
     },
 
     "风起洛阳": {
-      status: "版号发放中", badge: "is-blue",
+      status: "已通过", badge: "is-green",
       ticket: "AIGC-2026-10-02058",
       meta: "固定内容 · v1.0.0 · 提交于 2026-10-20 10:15 · 星野工作室 · 陈亦然",
       intro: "以洛阳古都为背景的剧情解谜游戏，已通过内容审核，等待版号发放。",
       cover: "assets/4.webp", shots: ["assets/4.webp","assets/2.webp","assets/8.webp","assets/6.webp"], enName: "Wind Rises in Luoyang", tags: ["剧情","解谜"], age: "12+",
-      steps: [["done","填写并提交资料"],["done","平台审核"],["on","发行上架"]],
+      steps: [["done","填写并提交资料"],["done","平台审核"],["done","发行上架"]],
       timeline: [
         {s:"done", t:"提交资料", d:"2026-10-20 10:15 · 陈亦然（创作者）"},
         {s:"done", t:"平台审核通过", d:"2026-10-23 14:02 · 审核员 SH-0417", p:"内容安全与 AI 溯源均通过，转报国家新闻出版署。"},
         {s:"done", t:"国家新闻出版署终审通过", d:"2026-11-12 16:00 · 编号 国新出审〔2026〕0426 号"},
-        {s:"on", t:"版号发放中", d:"2026-11-12 16:00 起 · 出版主管部门编号与备案 · 预计 5 个工作日"}
+        {s:"done", t:"版号已发放", d:"2026-11-12 16:00 · 出版主管部门完成编号与备案"}
       ],
       warnings: null,
       authority: {
@@ -270,7 +270,7 @@
         isbn:{label:"发放中", badge:"is-amber", rows:[["版号","待发放（发放完成后显示）"],["发放机构","国家新闻出版署"],["受理编号","国新出审〔2026〕0426 号"],["预计完成","预计 5 个工作日内完成发放"]], note:"终审已通过，出版主管部门正在编号与备案；版号发放完成后才会出现在作品列表的「游戏版号」列。"}
       },
       reject: null,
-      history: [["v1.0.0","2026-10-20 10:15","版号发放中","is-blue","等待版号发放后上架"]],
+      history: [["v1.0.0","2026-10-20 10:15","已通过","is-green","版号已发放并完成上架"]],
       materials: [
         {t:"游戏基础信息", items:[["游戏分类","剧情 / 解谜"],["适龄分级","12+"],["内容要素","无付费 · 无广告"],["一句话简介","以洛阳古都为背景的剧情解谜游戏"]]},
         {t:"AI 生成溯源与版权材料", items:[["Agent 会话","12 轮 · 提示词记录完整"],["AI 生成内容占比","22%"],["生成模型","MiniMax M3.1 Flash"],["溯源完整性","通过"]]},
@@ -423,7 +423,7 @@
     if (title.indexOf('版权与资质') > -1) {
       return [
         ['权利证明形式', '软件著作权登记证书'],
-        ['版号核发单', work.status === '已通过' || work.status === '版号发放中' ? '已上传 · 版号核发单.pdf' : '不适用（审核中）'],
+        ['版号核发单', work.status === '已通过' ? '已上传 · 版号核发单.pdf' : '不适用（审核中）'],
         ['小游戏备案号', '京小游备 2026-0512'],
         ['ICP 备案主体', '星野互娱（上海）科技有限公司'],
         ['第三方 IP 授权', '不涉及'],
@@ -469,9 +469,6 @@
     var attach = {};
     if (work.authority) {
       attach['国家新闻出版署终审'] = '<div class="w-tl-attach">' + renderAuthority(work.authority) + '</div>';
-      if (work.authority.isbn) {
-        attach['发放游戏版号'] = '<div class="w-tl-attach">' + renderIsbn(work.authority.isbn) + '</div>';
-      }
     }
     if (work.reject) {
       attach['国家新闻出版署终审'] = '<div class="w-tl-attach">' + renderReject(work.reject) + '</div>';
@@ -557,28 +554,6 @@
     }
     renderPostAlert(work);
     if (editBtn) editBtn.hidden = !(work.status === '已通过' || work.status === '已驳回');
-    var isbnEl = document.getElementById('detailIsbn');
-    if (isbnEl) {
-      if (work.isbn) {
-        var rows = work.isbn.rows || [];
-        var pick = function (key) {
-          for (var i = 0; i < rows.length; i++) { if (rows[i][0] === key) return rows[i][1]; }
-          return '';
-        };
-        var codeEl = document.getElementById('detailIsbnCode');
-        if (codeEl) codeEl.textContent = pick('版号') || '—';
-        var metaEl = document.getElementById('detailIsbnMeta');
-        if (metaEl) {
-          metaEl.innerHTML = rows
-            .filter(function (row) { return row[0] !== '版号'; })
-            .map(function (row) { return '<span>' + row[0] + ' ' + row[1] + '</span>'; })
-            .join('');
-        }
-        isbnEl.hidden = false;
-      } else {
-        isbnEl.hidden = true;
-      }
-    }
     var layout = document.getElementById('detailLayout');
     if (layout) { layout.classList.add('is-full'); layout.innerHTML = renderDetail(work); }
   }
